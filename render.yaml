@@ -2,6 +2,9 @@ services:
   - type: web
     name: pronunciation-app
     env: python
-    buildCommand: pip install -r requirements.txt
-    startCommand: python app.py
+    buildCommand: pip install -r render-requirements.txt -r requirements_db.txt
+    startCommand: python render-single-port.py
+    envVars:
+      - key: FLASK_ENV
+        value: production
     plan: free
