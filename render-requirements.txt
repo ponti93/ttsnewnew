@@ -1,29 +1,29 @@
-# Python 3.13 Compatible Requirements for Render
-# Updated for latest Flask/Werkzeug versions
+# Python 3.12 Compatible Requirements for Render
+# Compatible with render-single-port.py deployment
 
-# Core Flask stack
-Flask
-Werkzeug
-flask-sqlalchemy
-flask-login>=0.7.0
-flask-wtf
+# Core Flask stack - Python 3.12 compatible versions
+Flask==3.0.3
+Werkzeug==3.0.3
+flask-sqlalchemy==3.1.1
+flask-login==0.7.0
+flask-wtf==1.2.1
 
 # Database
-psycopg2-binary
-python-dotenv
+psycopg2-binary==2.9.9
+python-dotenv==1.0.0
 
 # TTS and Audio
-gtts
-speechrecognition
-pydub
+gtts==2.5.4
+speechrecognition==3.14.3
+pydub==0.25.1
 
-# ML Components (minimal versions for speed)
+# ML Components - compatible versions
 torch>=2.0.0
 transformers>=4.20.0
 tensorflow>=2.10.0
-datasets
-epitran
-plotly
+datasets==4.1.1
+epitran==1.26.0
+plotly==6.3.0
 
 # Web server
-gunicorn
+gunicorn==23.0.0

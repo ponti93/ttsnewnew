@@ -1,7 +1,7 @@
 services:
   - type: web
     name: pronunciation-app
-    env: python
+    runtime: python3.12
     buildCommand: pip install -r render-requirements.txt -r requirements_db.txt
     startCommand: python render-single-port.py
     envVars:
