@@ -1,0 +1,35 @@
+version: '3.8'
+
+services:
+  tts-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"    # Flask web app
+      - "7860:7860"    # Gradio AI interface
+    environment:
+      # Core Flask settings
+      - SECRET_KEY=${SECRET_KEY:-tts_app_default_secret_key_32_chars}
+      - FLASK_ENV=production
+
+      # Database connection (set this to your Render PostgreSQL URL)
+      - DATABASE_URL=${DATABASE_URL}
+
+      # Gradio settings
+      - GRADIO_URL=${GRADIO_URL:-http://localhost:7860}
+      - GRADIO_SERVER_NAME=0.0.0.0
+      - GRADIO_SERVER_PORT=7860
+
+    env_file:
+      - .env
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:5000')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+networks:
+  default:
+    driver: bridge

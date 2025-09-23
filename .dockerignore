@@ -1,0 +1,46 @@
+# Git
+.git
+.gitignore
+
+# Virtual environments
+.venv
+venv/
+env/
+
+# Environment files (create your own in containers)
+.env
+.env.local
+
+# IDE files
+.vscode/
+.vscode/
+*.swp
+*.swo
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Temp files
+.tmp/
+temp/
+*.tmp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Development testing
+test_*.py
+tests/
+
+# Documentation
+README.md
+docs/
