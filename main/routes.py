@@ -8,3 +8,5 @@ bp = Blueprint('main', __name__)
 @login_required
 def index():
     return render_template('index.html')
+
+from models.models import db, User  # now uses the same db

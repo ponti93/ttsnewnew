@@ -86,11 +86,16 @@
                 <tbody>
                     {% for phrase in most_practiced %}
                     <tr>
-                        <td>{{ phrase.target_phrase }}</td>
-                        <td>{{ phrase.count }}</td>
-                        <td>{{ "%.1f"|format(phrase.avg_score) }}%</td>
+                        <td>{{ phrase.target_phrase or 'N/A' }}</td>
+                        <td>{{ phrase.count or 0 }}</td>
+                        <td>{{ "%.1f"|format(phrase.avg_score or 0) }}%</td>
                     </tr>
                     {% endfor %}
+                    {% if not most_practiced %}
+                    <tr>
+                        <td colspan="3" style="text-align: center; color: #666;">No practice data available</td>
+                    </tr>
+                    {% endif %}
                 </tbody>
             </table>
         </div>
@@ -130,55 +135,28 @@
                 <tbody>
                     {% for session in practice_sessions[:10] %}
                     <tr>
-                        <td>{{ session.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
-                        <td>{{ session.target_phrase }}</td>
-                        <td>{{ "%.1f"|format(session.overall_score) }}%</td>
-                        <td>{{ "%.1f"|format(session.word_accuracy) }}%</td>
-                        <td>{{ "%.1f"|format(session.phoneme_accuracy) }}%</td>
+                        <td>{{ session['created_at'].strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>{{ session['target_phrase'] }}</td>
+                        <td>{{ "%.1f"|format(session['overall_score']) }}%</td>
+                        <td>{{ "%.1f"|format(session['word_accuracy']) }}%</td>
+                        <td>{{ "%.1f"|format(session['phoneme_accuracy']) }}%</td>
                     </tr>
                     {% endfor %}
+                    {% if not practice_sessions %}
+                    <tr>
+                        <td colspan="5" style="text-align: center; color: #666;">No practice sessions yet</td>
+                    </tr>
+                    {% endif %}
                 </tbody>
             </table>
         </div>
     </div>
 
     <script>
-        // Progress chart data
-        const sessionsData = {{ practice_sessions|tojson|safe }};
-        
+        // Temporary simplified chart - no complex JavaScript
         function createChart() {
-            if (sessionsData && sessionsData.length > 0) {
-                const dates = sessionsData.map(s => new Date(s.created_at));
-                const scores = sessionsData.map(s => parseFloat(s.overall_score));
-
-                // Create progress chart
-                const trace = {
-                    x: dates,
-                    y: scores,
-                    mode: 'lines+markers',
-                    name: 'Overall Score',
-                    line: {
-                        color: '#2196f3'
-                    }
-                };
-
-                const layout = {
-                    title: 'Progress Over Time',
-                    xaxis: {
-                        title: 'Date',
-                        type: 'date'
-                    },
-                    yaxis: {
-                        title: 'Score (%)',
-                        range: [0, 100]
-                    }
-                };
-
-                Plotly.newPlot('progress-chart', [trace], layout);
-            } else {
-                document.getElementById('progress-chart').innerHTML = 
-                    '<p class="text-center">No practice data available yet. Complete some practice sessions to see your progress!</p>';
-            }
+            document.getElementById('progress-chart').innerHTML =
+                '<div style="text-align: center; padding: 40px; color: #666; border: 2px dashed #ddd; border-radius: 8px;">Chart functionality temporarily disabled</div>';
         }
 
         // Create chart when the page loads

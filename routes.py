@@ -97,3 +97,24 @@ def progress():
                          avg_phoneme_accuracy=avg_phoneme_accuracy,
                          most_practiced=most_practiced,
                          problematic_phonemes=problematic_phonemes)
+
+from flask import render_template, request, redirect, url_for, flash
+from flask_login import login_user, logout_user, login_required
+from . import bp
+from models.models import User
+
+@bp.route('/login', methods=['GET', 'POST'])
+def login():
+    # your login logic
+    return render_template('login.html')
+
+@bp.route('/register', methods=['GET', 'POST'])
+def register():
+    # your register logic
+    return render_template('register.html')
+
+@bp.route('/logout')
+@login_required
+def logout():
+    logout_user()
+    return redirect(url_for('index'))

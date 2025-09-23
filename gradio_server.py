@@ -279,7 +279,7 @@ def launch_server(flask_app=None, current_user=None):
         global app
         app = flask_app
 
-        port = find_free_port()
+        port = 7860  # Use fixed port
         # Use the default user if no user is provided
         user_id = None
         if app:
