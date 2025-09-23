@@ -22,5 +22,8 @@ plotly==6.3.0
 # Web server
 gunicorn==23.0.0
 
+# UI - Missing from original! CRITICAL FOR DEPLOYMENT
+gradio
+
 # NOTE: Database packages are in requirements_db.txt
 # NOTE: Flask-SQLAlchemy, Flask-Login, psycopg2-binary, python-dotenv are handled by requirements_db.txt
