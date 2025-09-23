@@ -4,13 +4,7 @@
 # Core Flask stack - Python 3.12 compatible versions
 Flask==3.0.3
 Werkzeug==3.0.3
-flask-sqlalchemy==3.1.1
-flask-login==0.6.3
 flask-wtf==1.2.1
-
-# Database
-psycopg2-binary==2.9.9
-python-dotenv==1.0.0
 
 # TTS and Audio
 gtts==2.5.4
@@ -27,3 +21,6 @@ plotly==6.3.0
 
 # Web server
 gunicorn==23.0.0
+
+# NOTE: Database packages are in requirements_db.txt
+# NOTE: Flask-SQLAlchemy, Flask-Login, psycopg2-binary, python-dotenv are handled by requirements_db.txt
