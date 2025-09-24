@@ -57,7 +57,7 @@ def index():
 @login_required
 def practice():
     # Embed Gradio frontend via iframe
-    gradio_url = os.environ.get("GRADIO_URL", "http://35.178.81.178:7860")
+    gradio_url = os.environ.get("GRADIO_URL", "https://ttsnew.root.sx:7860")
     return render_template(
         "practice.html",
         gradio_url=gradio_url,
@@ -171,4 +171,4 @@ def create_tables():
 # --------------------------
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 80))
-    app.run(host="0.0.0.0", port=port)
+    app.run(host="0.0.0.0", port=port, ssl_context=('cert.pem', 'key.pem'))
