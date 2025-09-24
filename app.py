@@ -8,9 +8,9 @@ from models.models import db, User, PracticeSession, PhonemeDetail
 from sqlalchemy import func
 from sqlalchemy import func as db_func
 
-# --------------------------
+# -------------------------- --------
 # Flask app setup
-# --------------------------
+# -------------------------- --------
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "supersecretkey")
 app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get("DATABASE_URL")
@@ -28,9 +28,9 @@ def load_user(user_id):
     return User.query.get(int(user_id))
 
 
-# --------------------------
+# -------------------------- --------
 # Blueprints
-# --------------------------
+# -------------------------- --------
 from auth.routes import auth_bp
 app.register_blueprint(auth_bp, url_prefix='/auth')
 
@@ -170,5 +170,5 @@ def create_tables():
 # Entrypoint
 # --------------------------
 if __name__ == "__main__":
-    port = int(os.environ.get("PORT", 80))
-    app.run(host="0.0.0.0", port=port, ssl_context=('cert.pem', 'key.pem'))
+    port = int(os.environ.get("PORT", 3000))
+    app.run(host="127.0.0.1", port=port)

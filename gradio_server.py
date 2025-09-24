@@ -288,12 +288,10 @@ def launch_server(flask_app=None, current_user=None):
 
         interface = create_interface(user_id)
         interface.launch(
-            server_name="0.0.0.0",
+            server_name="127.0.0.1",
             server_port=port,
             share=False,
-            prevent_thread_lock=True,
-            ssl_certfile="./cert.pem",
-            ssl_keyfile="./key.pem"
+            prevent_thread_lock=True
         )
         print(f"Gradio server started on port {port}")
         return port
