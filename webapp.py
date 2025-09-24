@@ -121,4 +121,4 @@ def create_app():
 
 if __name__ == '__main__':
     app = create_app()
-    app.run(debug=True, host='127.0.0.1', port=5000)
+    app.run(debug=True, host='35.178.81.178', port=80)

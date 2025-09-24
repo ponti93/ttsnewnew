@@ -1,5 +1,5 @@
 # Database configuration
-DATABASE_URL = 'postgresql://postgres:incorrect@localhost/pronunciation_app'
+DATABASE_URL = 'postgresql://ttsnew_user:nUyGeUiwnKKzSrV07yhQEEgg5BVqTNwy@dpg-d38spebe5dus73ael5fg-a.oregon-postgres.render.com/ttsnew'
 SECRET_KEY = 'dev-pronunciation-app-secret-key-2025'
 
 # Flask configuration

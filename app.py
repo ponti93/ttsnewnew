@@ -1,6 +1,7 @@
 from dotenv import load_dotenv
-load_dotenv()
+from pathlib import Path
 import os
+load_dotenv(Path(__file__).parent / ".env")
 from flask import Flask, render_template, redirect, url_for, request, jsonify
 from flask_login import LoginManager, current_user, login_required
 from models.models import db, User, PracticeSession, PhonemeDetail
@@ -56,7 +57,7 @@ def index():
 @login_required
 def practice():
     # Embed Gradio frontend via iframe
-    gradio_url = os.environ.get("GRADIO_URL", "http://127.0.0.1:7860")
+    gradio_url = os.environ.get("GRADIO_URL", "http://35.178.81.178:7860")
     return render_template(
         "practice.html",
         gradio_url=gradio_url,
@@ -169,5 +170,5 @@ def create_tables():
 # Entrypoint
 # --------------------------
 if __name__ == "__main__":
-    port = int(os.environ.get("PORT", 5000))
+    port = int(os.environ.get("PORT", 80))
     app.run(host="0.0.0.0", port=port)
